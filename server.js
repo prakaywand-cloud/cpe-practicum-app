@@ -19,6 +19,16 @@ const { title } = req.body;
 if (!title) {
 return res.status(400).json({ error: 'Title is required' });
 }
+// 4. ลบรายการงานตาม ID (DELETE)
+app.delete('/api/tasks/:id', (req, res) => {
+const id = parseInt(req.params.id);
+const index = tasks.findIndex(t => t.id === id);
+if (index === -1) {
+return res.status(404).json({ error: 'Task not found' });
+}
+const deleted = tasks.splice(index, 1);
+res.json({ message: 'Deleted successfully', task: deleted[0] });
+});
 const newTask = {
 id: tasks.length > 0 ? tasks[tasks.length - 1].id + 1 : 1,
 title,
